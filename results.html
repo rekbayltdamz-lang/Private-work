@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star49s Results Checker</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
+    input, button { padding: 10px; margin: 5px; font-size: 16px; }
+    .results { margin-top: 20px; font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Check Your UK49s Ticket</h1>
+  <p>Enter your numbers and compare with latest draw results.</p>
+
+  <input type="text" id="ticket" placeholder="e.g. 5, 12, 23, 31, 42, 47">
+  <button onclick="checkResults()">Check</button>
+
+  <div class="results" id="resultOutput"></div>
+
+  <script>
+    // Example last draw (you can update via API later)
+    const lastDraw = [3, 11, 15, 28, 37, 45];
+
+    function checkResults() {
+      let input = document.getElementById("ticket").value;
+      let userNums = input.split(",").map(n => parseInt(n.trim())).filter(n => !isNaN(n));
+      let matches = userNums.filter(n => lastDraw.includes(n));
+      document.getElementById("resultOutput").innerText =
+        `Your Numbers: ${userNums.join(", ")} \nLast Draw: ${lastDraw.join(", ")} \nMatches: ${matches.length}`;
+    }
+  </script>
+</body>
+</html>
